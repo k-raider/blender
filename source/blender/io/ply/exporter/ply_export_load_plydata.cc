@@ -11,6 +11,7 @@
 #include "IO_ply.hh"
 #include "ply_data.hh"
 #include "ply_export_data.hh"
+#include "ply_export_gsplat.hh"
 
 #include "BKE_anonymous_attribute_id.hh"
 #include "BKE_attribute.hh"
@@ -300,6 +301,14 @@ static void remove_custom_attributes_clashing_with_standard(PlyData &ply_data, R
 
 void load_plydata(PlyData &plyData, Depsgraph *depsgraph, const PLYExportParams &export_params)
 {
+  /* A PLY file holds a single vertex layout: when Gaussian splats are exported, the whole file
+   * uses the 3DGS layout. */
+  if (export_params.export_gaussian_splats &&
+      load_gsplat_plydata(plyData, depsgraph, export_params))
+  {
+    return;
+  }
+
   DEGObjectIterSettings deg_iter_settings{};
   deg_iter_settings.depsgraph = depsgraph;
   deg_iter_settings.flags = DEG_ITER_OBJECT_FLAG_LINKED_DIRECTLY |

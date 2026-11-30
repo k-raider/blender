@@ -57,6 +57,11 @@ struct PLYExportParams {
   ePLYVertexColorMode vertex_colors = ePLYVertexColorMode::sRGB;
   bool export_attributes = true;
   bool export_triangulated_mesh = false;
+  /**
+   * Export Gaussian splat point clouds in the layout of the original 3DGS implementation. When
+   * any are found, meshes are skipped since a PLY file has a single vertex layout.
+   */
+  bool export_gaussian_splats = true;
   char collection[MAX_ID_NAME - 2] = "";
 
   ReportList *reports = nullptr;

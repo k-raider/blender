@@ -18,6 +18,7 @@ set(INC_SYS
 set(SRC
   exporter/ply_export.cc
   exporter/ply_export_data.cc
+  exporter/ply_export_gsplat.cc
   exporter/ply_export_header.cc
   exporter/ply_export_load_plydata.cc
   exporter/ply_file_buffer.cc
@@ -32,6 +33,7 @@ set(SRC
 
   exporter/ply_export.hh
   exporter/ply_export_data.hh
+  exporter/ply_export_gsplat.hh
   exporter/ply_export_header.hh
   exporter/ply_export_load_plydata.hh
   exporter/ply_file_buffer.hh
@@ -65,6 +67,7 @@ blender_add_lib(bf_io_ply "${SRC}" "${INC}" "${INC_SYS}" "${LIB}")
 
 if(WITH_GTESTS)
   set(TEST_SRC
+    tests/io_ply_export_gsplat_test.cc
     tests/io_ply_exporter_test.cc
     tests/io_ply_import_gsplat_test.cc
     tests/io_ply_importer_test.cc
