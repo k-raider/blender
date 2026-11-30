@@ -197,6 +197,8 @@ PointCloud *convert_gsplat_ply_to_point_cloud(const PlyData &data, const PLYImpo
   }
 
   /* TODO(sergey): Handle coordinate system conversion denoted in the params. */
+  /* When needed, use #gsplat::transform_point_cloud(), which handles positions, covariance and
+   * SH rotation and is shared with the exporter. */
   /* For "regular" import (via UI, using File -> Import or by dropping PLY file onto the viewport)
    * this is handled via object matrix in `importer_main()`. However, some code paths might use
    * this code directly: for example, geometry nodes. Currently geometry nodes do not provide axis

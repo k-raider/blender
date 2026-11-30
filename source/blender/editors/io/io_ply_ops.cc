@@ -98,6 +98,7 @@ static wmOperatorStatus wm_ply_export_exec(bContext *C, wmOperator *op)
   export_params.vertex_colors = RNA_enum_get<ePLYVertexColorMode>(op->ptr, "export_colors");
   export_params.export_attributes = RNA_boolean_get(op->ptr, "export_attributes");
   export_params.export_triangulated_mesh = RNA_boolean_get(op->ptr, "export_triangulated_mesh");
+  export_params.export_gaussian_splats = RNA_boolean_get(op->ptr, "export_gaussian_splats");
   export_params.ascii_format = RNA_boolean_get(op->ptr, "ascii_format");
 
   RNA_string_get(op->ptr, "collection", export_params.collection);
@@ -150,6 +151,7 @@ static void wm_ply_export_draw(bContext *C, wmOperator *op)
 
     col.prop(
         ptr, "export_triangulated_mesh", UI_ITEM_NONE, IFACE_("Triangulated Mesh"), ICON_NONE);
+    col.prop(ptr, "export_gaussian_splats", UI_ITEM_NONE, IFACE_("Gaussian Splats"), ICON_NONE);
     col.prop(ptr, "apply_modifiers", UI_ITEM_NONE, IFACE_("Apply Modifiers"), ICON_NONE);
     col.prop(ptr, "evaluation_mode", UI_ITEM_NONE, IFACE_("Properties"), ICON_NONE);
   }
@@ -259,6 +261,13 @@ void WM_OT_ply_export(wmOperatorType *ot)
                   "All ngons with four or more vertices will be triangulated. Meshes in "
                   "the scene will not be affected. Behaves like Triangulate Modifier with "
                   "ngon-method: \"Beauty\", quad-method: \"Shortest Diagonal\", min vertices: 4");
+  RNA_def_boolean(ot->srna,
+                  "export_gaussian_splats",
+                  true,
+                  "Export Gaussian Splats",
+                  "Export 3D Gaussian Splat point clouds in the layout of the original 3DGS "
+                  "implementation. When any are included, meshes are skipped, since a PLY file "
+                  "cannot contain both");
   RNA_def_boolean(ot->srna,
                   "ascii_format",
                   false,
